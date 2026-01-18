@@ -1,0 +1,118 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "uv run search (with arg)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["search", "${input:arg1}"],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+        {
+      "name": "uv run tf (with arg)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["tf", "${input:argDocID}", "${input:argTerm}"],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+        {
+      "name": "uv run idf (with arg)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["idf", "${input:argTerm}"],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "uv run tfidf (with args)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["tfidf", "${input:argDocID}", "${input:argTerm}"],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },    
+    {
+      "name": "uv run bm25idf (with arg)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["bm25idf", "${input:argTerm}"],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "uv run bm25tf (with args)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["bm25tf", "${input:argDocID}", "${input:argTerm}", "${input:argK1}", "${input:argB}"],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },    
+    {
+      "name": "uv run (build)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["build"],
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/bin/python"
+    }
+  ],
+    "inputs": [
+    {
+      "id": "arg1",
+      "type": "promptString",
+      "description": "Enter the search terms",
+      "default": "",
+    },        
+    {
+      "id": "argDocID",
+      "type": "promptString",
+      "description": "Enter the Document ID",
+      "default": "",
+    },
+    {
+      "id": "argTerm",
+      "type": "promptString",
+      "description": "Enter the Term",
+      "default": "",
+    },
+    {
+      "id": "argK1",
+      "type": "promptString",
+      "description": "Enter the BM25 K1 value (default 1.5)",
+      "default": "1.5",
+    },
+    {
+      "id": "argB",
+      "type": "promptString",
+      "description": "Enter the BM25 b value (default 0.75)",
+      "default": "0.75",
+    }
+  ]
+}
